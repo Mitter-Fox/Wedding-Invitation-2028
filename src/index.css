@@ -1,0 +1,766 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #641D2B;
+  --color-burgundy-deep: #3E0F19;
+  --color-burgundy-shadow: #2B0910;
+  --color-sindoor: #A52B32;
+  --color-gold: #B88945;
+  --color-gold-light: #D6B06E;
+  --color-ivory: #F2E8D8;
+  --color-pearl: #FFF9EF;
+  --color-champagne: #D8C29A;
+  --color-holud: #D99B26;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-bn-display: "Tiro Bangla", "Noto Serif Bengali", "SolaimanLipi", "Liberation Serif", serif;
+  --font-bn-body: "Hind Siliguri", "Noto Sans Bengali", "Noto Serif Bengali", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #641D2B;
+    color: #F2E8D8;
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #641D2B;
+    color: #F2E8D8;
+    font-weight: 200;
+  }
+
+  button {
+    font-family: var(--font-ui);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D8C29A;
+    outline-offset: 3px;
+  }
+
+  .on-ivory :focus-visible {
+    outline-color: #641D2B;
+  }
+}
+
+/* Font utility helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-bn-display,
+html[lang="bn"] .font-display,
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3 {
+  font-family: var(--font-bn-display);
+  line-height: 1.5;
+}
+
+.font-bn-body {
+  font-family: var(--font-bn-body);
+  line-height: 1.8;
+}
+
+.font-monogram {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-invitation-script {
+  font-family: "Darleston", "Coneria Script", "Great Vibes", cursive;
+}
+
+/* Subtle handmade cotton stationery grain for Warm Ivory sections */
+.stationery-surface {
+  background-color: #F2E8D8;
+  background-image:
+    radial-gradient(rgba(100, 29, 43, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(184, 137, 69, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 249, 239, 0.55) 0%, rgba(242, 232, 216, 0.96) 50%, rgba(235, 222, 201, 0.85) 100%);
+  background-size: 28px 28px, 44px 44px, 100% 100%;
+  background-position: 0 0, 14px 18px, 0 0;
+}
+
+/* Handmade cotton paper texture for the Royal Invitation card */
+.paper-texture {
+  isolation: isolate;
+  background-color: #F2E8D8;
+  background-image:
+    linear-gradient(180deg, rgba(242, 232, 216, 0.32) 0%, rgba(242, 232, 216, 0.18) 50%, rgba(235, 222, 201, 0.36) 100%),
+    url("/assets/images/paper-texture-seamless.jpg");
+  background-repeat: no-repeat, repeat-y;
+  background-size: 100% 100%, 100% auto;
+  background-position: 0 0, center top;
+}
+
+/* Faint equidistant dark mandala pattern on ivory sections */
+#couple,
+#gallery,
+#rsvp {
+  position: relative;
+  isolation: isolate;
+}
+
+#couple::before,
+#gallery::before,
+#rsvp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/assets/aistudio/Background%20pattern_dark.png");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-position: center top;
+  opacity: 0.15;
+}
+
+#couple::after,
+#gallery::after,
+#rsvp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23B88945' stroke-width='1' opacity='0.9'%3E%3Ccircle cx='120' cy='120' r='110' stroke-dasharray='3 5' opacity='0.55'/%3E%3Ccircle cx='120' cy='120' r='98' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='120' r='78' stroke-width='0.9' opacity='0.8'/%3E%3Ccircle cx='120' cy='120' r='46' stroke-width='1.1'/%3E%3Ccircle cx='120' cy='120' r='18' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='120' r='6' fill='%23B88945' opacity='0.7'/%3E%3Cg transform='rotate(0 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(45 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(90 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(135 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(180 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(225 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(270 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(315 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23B88945' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23B88945' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(0 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(30 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(60 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(90 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(120 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(150 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(180 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(210 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(240 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(270 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(300 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(330 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23B88945' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 520px 520px;
+  background-position: center;
+  opacity: 0.18;
+}
+
+/* Deep Rajbari wall wash with subtle lime-plaster texture & faint equidistant mandala pattern */
+.rajbari-wall {
+  position: relative;
+  isolation: isolate;
+  background-color: #641D2B;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(184, 137, 69, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(43, 9, 16, 0.72) 0%, transparent 72%),
+    radial-gradient(rgba(216, 194, 154, 0.035) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+}
+
+.rajbari-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/assets/aistudio/Background%20pattern.png");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-position: center top;
+  opacity: 0.06;
+}
+
+.rajbari-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23D8C29A' stroke-width='1' opacity='0.9'%3E%3Ccircle cx='120' cy='120' r='110' stroke-dasharray='3 5' opacity='0.55'/%3E%3Ccircle cx='120' cy='120' r='98' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='120' r='78' stroke-width='0.9' opacity='0.8'/%3E%3Ccircle cx='120' cy='120' r='46' stroke-width='1.1'/%3E%3Ccircle cx='120' cy='120' r='18' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='120' r='6' fill='%23D8C29A' opacity='0.7'/%3E%3Cg transform='rotate(0 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(45 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(90 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(135 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(180 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(225 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(270 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(315 120 120)'%3E%3Cpath d='M120 22 C127 32 127 38 120 44 C113 38 113 32 120 22 Z' fill='%23D8C29A' fill-opacity='0.1'/%3E%3Ccircle cx='120' cy='15' r='2' fill='%23D8C29A' opacity='0.7'/%3E%3C/g%3E%3Cg transform='rotate(0 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(30 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(60 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(90 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(120 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(150 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(180 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(210 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(240 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(270 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(300 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='rotate(330 120 120)'%3E%3Cpath d='M120 44 C132 58 130 70 120 78 C110 70 108 58 120 44 Z' fill='%23D8C29A' fill-opacity='0.14' stroke-width='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 520px 520px;
+  background-position: center;
+  opacity: 0.18;
+}
+
+/* Heritage fluted pilaster edge framing sections */
+.pilaster-stripe {
+  background-image: repeating-linear-gradient(90deg,
+      rgba(184, 137, 69, 0.28) 0px,
+      rgba(184, 137, 69, 0.28) 2px,
+      rgba(62, 15, 25, 0.18) 2px,
+      rgba(62, 15, 25, 0.18) 8px,
+      rgba(216, 194, 154, 0.14) 8px,
+      rgba(216, 194, 154, 0.14) 10px,
+      rgba(62, 15, 25, 0.28) 10px,
+      rgba(62, 15, 25, 0.28) 16px);
+}
+
+/* Ornamental red-oxide & ivory diamond floor strip at Rajbari thresholds */
+.oxide-floor-border {
+  background-image:
+    linear-gradient(45deg, rgba(165, 43, 50, 0.32) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(165, 43, 50, 0.32) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(242, 232, 216, 0.18) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(242, 232, 216, 0.18) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+}
+
+/* Antique double-rule stationery frame */
+.stationery-frame {
+  position: relative;
+  border: 1px solid #B88945;
+  box-shadow:
+    inset 0 0 0 6px #F2E8D8,
+    inset 0 0 0 7px rgba(184, 137, 69, 0.65),
+    0 24px 60px -24px rgba(43, 9, 16, 0.55);
+}
+
+/* 3D Perspective Door Sequence */
+.door-stage {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition: transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.door-stage.is-opening .door-leaf-left {
+  transform: rotateY(-106deg);
+}
+
+.door-stage.is-opening .door-leaf-right {
+  transform: rotateY(106deg);
+}
+
+.door-camera {
+  transition: transform 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1.1s ease;
+  will-change: transform, opacity;
+}
+
+.door-camera.is-entering {
+  transform: scale(1.22);
+}
+
+/* Subtle lantern sway and candle flicker */
+@keyframes lanternSway {
+
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes candleWarmth {
+
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.85;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate3d(var(--drift-x, 40px), 108vh, 0) rotate(var(--drift-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+@keyframes alpanaRotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-alt {
+  transform-origin: top center;
+  animation: lanternSway 6.6s ease-in-out infinite reverse;
+}
+
+.animate-candle {
+  animation: candleWarmth 3.4s ease-in-out infinite;
+}
+
+.animate-alpana-slow {
+  animation: alpanaRotateSlow 90s linear infinite;
+}
+
+.animate-petal {
+  animation: petalDrift var(--drift-dur, 10s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+/* Ultra-smooth 60fps one-time Monogram Choreography:
+   Per-keyframe animation-timing-function prevents multi-stop jerking.
+   S glides continuously from left (slightly up), R from right (slightly down),
+   a delicate heart blooms softly between them, and all dissolve seamlessly
+   into the permanent Monogram PNG in the exact same gold & burgundy palette. */
+@keyframes monogramConvergeS {
+  0% {
+    transform: translate3d(-40px, -6px, 0) scale(0.96);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  18% {
+    transform: translate3d(-26px, -6px, 0) scale(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+
+  58% {
+    transform: translate3d(-11px, -5px, 0) scale(1.015);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  78% {
+    transform: translate3d(-9px, -5px, 0) scale(1);
+    opacity: 0.55;
+    animation-timing-function: ease-out;
+  }
+
+  92%,
+  100% {
+    transform: translate3d(-9px, -5px, 0) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes monogramConvergeR {
+  0% {
+    transform: translate3d(40px, 6px, 0) scale(0.96);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  18% {
+    transform: translate3d(26px, 6px, 0) scale(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+
+  58% {
+    transform: translate3d(10px, 5px, 0) scale(1.015);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  78% {
+    transform: translate3d(9px, 5px, 0) scale(1);
+    opacity: 0.55;
+    animation-timing-function: ease-out;
+  }
+
+  92%,
+  100% {
+    transform: translate3d(9px, 5px, 0) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes monogramHeartBloom {
+
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.72);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  54% {
+    opacity: 0.88;
+    transform: scale(1.03);
+    animation-timing-function: ease-in-out;
+  }
+
+  70% {
+    opacity: 0.82;
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes monogramFinalReveal {
+
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.95);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  90%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.monogram-letter-s,
+.monogram-letter-r,
+.monogram-heart,
+.monogram-final-img {
+  opacity: 0;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.is-playing-monogram .monogram-letter-s {
+  animation: monogramConvergeS 4.2s linear 0.2s 1 forwards;
+}
+
+.is-playing-monogram .monogram-letter-r {
+  animation: monogramConvergeR 4.2s linear 0.2s 1 forwards;
+}
+
+.is-playing-monogram .monogram-heart {
+  animation: monogramHeartBloom 4.2s linear 0.2s 1 forwards;
+}
+
+.is-playing-monogram .monogram-final-img {
+  animation: monogramFinalReveal 4.2s linear 0.2s 1 forwards;
+}
+
+/* Smooth staggered Red -> Yellow Teeka reveal on the invitation card */
+@keyframes teekaDotReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+.teeka-dot-red,
+.teeka-dot-yellow {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.teeka-dot-red {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: 28% 50%;
+}
+
+.teeka-dot-yellow {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 72% 50%;
+}
+
+.is-playing-teeka .teeka-dot-red {
+  animation: teekaDotReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 1 forwards;
+}
+
+.is-playing-teeka .teeka-dot-yellow {
+  animation: teekaDotReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s 1 forwards;
+}
+
+/* 3D rolling drum countdown digit transition */
+@keyframes digitRollOutUp {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -58%, -16px) rotateX(52deg) scale(0.84);
+  }
+}
+
+@keyframes digitRollInFromBottom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 58%, -16px) rotateX(-52deg) scale(0.84);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.digit-roll-stage {
+  perspective: 320px;
+}
+
+.digit-roll-out {
+  animation: digitRollOutUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.digit-roll-in {
+  animation: digitRollInFromBottom 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Section reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Full reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-lantern,
+  .animate-lantern-alt,
+  .animate-candle,
+  .animate-alpana-slow,
+  .animate-petal,
+  .monogram-letter-s,
+  .monogram-letter-r,
+  .monogram-heart,
+  .monogram-final-img {
+    animation: none !important;
+  }
+
+  .monogram-letter-s,
+  .monogram-letter-r,
+  .monogram-heart {
+    opacity: 0 !important;
+  }
+
+  .monogram-final-img {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .teeka-dot-red,
+  .teeka-dot-yellow {
+    animation: none !important;
+    opacity: 0.92 !important;
+    transform: none !important;
+  }
+
+  .digit-roll-out {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .digit-roll-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .door-leaf-left,
+  .door-leaf-right,
+  .door-camera,
+  .reveal-section {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes text-shimmer-ltr {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.entrance-img-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 249, 239, 0.7) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  -webkit-mask-image: url("/assets/aistudio/Shubho%20Bibaha.png");
+  mask-image: url("/assets/aistudio/Shubho%20Bibaha.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: text-shimmer-ltr 2.2s linear infinite;
+}
+
+.entrance-text-shimmer {
+  background: linear-gradient(110deg, #B88945 35%, #FFF9EF 50%, #B88945 65%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.8px #4B141F;
+  paint-order: stroke fill;
+  animation: text-shimmer-ltr 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-img-shimmer::after,
+  .entrance-text-shimmer {
+    animation: none;
+  }
+}
+
+/* Couple photo flip & description float-in from image side */
+.couple-photo-flip {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(88deg) scale(0.96);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  backface-visibility: hidden;
+}
+
+.reveal-section.is-visible .couple-photo-flip {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg) scale(1);
+}
+
+.couple-bio-from-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, opacity 0.65s ease 0.65s;
+}
+
+.couple-bio-from-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, opacity 0.65s ease 0.65s;
+}
+
+.reveal-section.is-visible .couple-bio-from-left,
+.reveal-section.is-visible .couple-bio-from-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Finale #RooSree slow reveal & Shubho Bibaha handwriting clip-path reveal */
+.finale-hashtag {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s ease 0.25s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.reveal-section.is-visible .finale-hashtag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-shubho-write {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.4;
+  transition: clip-path 1.6s cubic-bezier(0.37, 0, 0.22, 1) 0.75s, opacity 0.6s ease 0.75s;
+}
+
+.reveal-section.is-visible .finale-shubho-write {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+@keyframes hashtag-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(216, 194, 154, 0.45);
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow: 0 0 22px rgba(255, 249, 239, 0.95), 0 0 10px rgba(216, 194, 154, 0.85);
+    filter: brightness(1.25);
+  }
+}
+
+.hashtag-shimmer-glow {
+  animation: hashtag-glow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .couple-photo-flip,
+  .couple-bio-from-left,
+  .couple-bio-from-right,
+  .finale-hashtag,
+  .finale-shubho-write {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}

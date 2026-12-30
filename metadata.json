@@ -1,0 +1,6 @@
+{
+  "name": "The Royal Bengali Wedding — Sreejonee & Rohit",
+  "description": "A bespoke Bengali Rajbari wedding invitation celebrating the union of Sreejonee Biswas and Rohit Mitra on Sunday, 20th February, 2028 in Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
