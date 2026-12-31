@@ -967,7 +967,7 @@ export default function App() {
                   {isBn ? BENGALI_COPY.invitation.lagnaDisplay : WEDDING_DATA.ceremony.lagnaDisplay}
                 </p>
                 <p className="pt-1 text-sm font-semibold uppercase tracking-[0.18em] text-[#A52B32]">
-                  At
+                  {isBn ? 'স্থান' : 'At'}
                 </p>
                 <p className="mx-auto max-w-md pt-2 text-base leading-relaxed text-[#641D2B]/90">
                   <strong className="font-bold">
@@ -1001,7 +1001,7 @@ export default function App() {
                   className="print-hide inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#641D2B] bg-[#F2E8D8] px-6 py-3 text-sm font-bold tracking-wide text-[#641D2B] transition-colors hover:bg-[#641D2B]/8"
                 >
                   <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Download PDF</span>
+                  <span>{isBn ? 'পিডিএফ ডাউনলোড করুন' : 'Download PDF'}</span>
                 </button>
               </div>
             </article>
