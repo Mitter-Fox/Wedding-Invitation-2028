@@ -891,7 +891,7 @@ html[lang="bn"] h3 {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm;
+    margin: 0;
   }
 
   html,
@@ -995,6 +995,25 @@ html[lang="bn"] h3 {
 
   .print-invitation {
     display: block !important;
+  }
+}
+
+@media print and (max-width: 600px) {
+  .print-invitation {
+    zoom: 0.62;
+    width: 100% !important;
+  }
+}
+
+@media print {
+  .print-invitation .font-bn-body {
+    font-size: 0.86em !important;
+    line-height: 1.35 !important;
+  }
+
+  .print-invitation .font-bn-display {
+    font-size: 0.9em !important;
+    line-height: 1.35 !important;
   }
 }
 
