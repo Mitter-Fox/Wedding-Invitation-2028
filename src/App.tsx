@@ -133,9 +133,8 @@ const RooSreeHashtag: React.FC<{
     <p
       ref={ref}
       lang={isBn && !settled ? 'bn' : 'en'}
-      className={`mt-4 min-h-[2.5rem] text-3xl font-semibold tracking-wide sm:text-4xl ${
-        isBn && !settled ? 'font-bn-display font-bold text-[#FFF9EF]' : 'font-display text-[#FFF9EF]'
-      } ${settled && !prefersReducedMotion ? 'hashtag-shimmer-glow text-[#D8C29A]' : ''}`}
+      className={`mt-4 min-h-[2.5rem] text-3xl font-semibold tracking-wide sm:text-4xl ${isBn && !settled ? 'font-bn-display font-bold text-[#FFF9EF]' : 'font-display text-[#FFF9EF]'
+        } ${settled && !prefersReducedMotion ? 'hashtag-shimmer-glow text-[#D8C29A]' : ''}`}
     >
       {display}
     </p>
@@ -491,8 +490,8 @@ export default function App() {
             <img
               src={
                 navOnLight
-                  ? '/assets/aistudio/Monogram_dark.png'
-                  : '/assets/aistudio/Monogram_2b1a4f3c.png'
+                  ? `${import.meta.env.BASE_URL}assets/aistudio/Monogram_dark.png`
+                  : `${import.meta.env.BASE_URL}assets/aistudio/Monogram_2b1a4f3c.png`
               }
               alt="Sreejonee & Rohit Monogram"
               className="h-11 w-11 object-contain"
@@ -674,13 +673,13 @@ export default function App() {
                   }`}
               >
                 <img
-                  src="/assets/aistudio/Red%20Yellow%20Teeka.png"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/Red%20Yellow%20Teeka.png`}
                   alt=""
                   className="teeka-dot-red absolute inset-0 h-full w-full object-contain mix-blend-multiply"
                   referrerPolicy="no-referrer"
                 />
                 <img
-                  src="/assets/aistudio/Red%20Yellow%20Teeka.png"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/Red%20Yellow%20Teeka.png`}
                   alt=""
                   className="teeka-dot-yellow absolute inset-0 h-full w-full object-contain mix-blend-multiply"
                   referrerPolicy="no-referrer"
@@ -787,7 +786,7 @@ export default function App() {
                   </svg>
 
                   <img
-                    src="/assets/aistudio/Monogram_2b1a4f3c.png"
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/Monogram_2b1a4f3c.png`}
                     alt="Sreejonee & Rohit Monogram"
                     className="monogram-final-img relative z-10 h-full w-full p-2 object-contain"
                     referrerPolicy="no-referrer"
@@ -968,7 +967,7 @@ export default function App() {
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[160px] border border-[#B88945]/50 bg-[#E5D8C1]">
                     {brideHovered ? (
                       <video
-                        src="/assets/videos/Bride_Video.mp4"
+                        src={`${import.meta.env.BASE_URL}assets/videos/Bride_Video.mp4`}
                         autoPlay
                         muted
                         loop
@@ -1069,7 +1068,7 @@ export default function App() {
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[160px] border border-[#B88945]/50 bg-[#E5D8C1]">
                     {groomHovered ? (
                       <video
-                        src="/assets/videos/Groom_Video.mp4"
+                        src={`${import.meta.env.BASE_URL}assets/videos/Groom_Video.mp4`}
                         autoPlay
                         muted
                         loop
@@ -1408,7 +1407,7 @@ export default function App() {
           />
 
           <img
-            src="/assets/aistudio/bengali_calligraphy_gold.svg"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/bengali_calligraphy_gold.svg`}
             alt="Shubho Bibaha"
             className="finale-shubho-write mx-auto mt-4 h-auto w-56 max-w-[75%] object-contain sm:w-64"
           />

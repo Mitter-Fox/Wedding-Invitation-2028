@@ -97,7 +97,7 @@ html[lang="bn"] h3 {
   background-color: #F2E8D8;
   background-image:
     linear-gradient(180deg, rgba(242, 232, 216, 0.32) 0%, rgba(242, 232, 216, 0.18) 50%, rgba(235, 222, 201, 0.36) 100%),
-    url("/assets/images/paper-texture-seamless.jpg");
+    url("/Wedding-Invitation-2028/assets/images/paper-texture-seamless.jpg");
   background-repeat: no-repeat, repeat-y;
   background-size: 100% 100%, 100% auto;
   background-position: 0 0, center top;
@@ -119,7 +119,7 @@ html[lang="bn"] h3 {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("/assets/aistudio/Background%20pattern_dark.png");
+  background-image: url("/Wedding-Invitation-2028/assets/aistudio/Background%20pattern_dark.png");
   background-repeat: repeat;
   background-size: 180px 180px;
   background-position: center top;
@@ -159,7 +159,7 @@ html[lang="bn"] h3 {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("/assets/aistudio/Background%20pattern.png");
+  background-image: url("/Wedding-Invitation-2028/assets/aistudio/Background%20pattern.png");
   background-repeat: repeat;
   background-size: 180px 180px;
   background-position: center top;
@@ -628,6 +628,7 @@ html[lang="bn"] h3 {
   0% {
     transform: translateX(-120%) skewX(-18deg);
   }
+
   100% {
     transform: translateX(220%) skewX(-18deg);
   }
@@ -637,6 +638,7 @@ html[lang="bn"] h3 {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
@@ -647,15 +649,13 @@ html[lang="bn"] h3 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(255, 249, 239, 0.7) 50%,
-    transparent 65%
-  );
+  background: linear-gradient(110deg,
+      transparent 35%,
+      rgba(255, 249, 239, 0.7) 50%,
+      transparent 65%);
   background-size: 200% 100%;
-  -webkit-mask-image: url("/assets/aistudio/Shubho%20Bibaha.png");
-  mask-image: url("/assets/aistudio/Shubho%20Bibaha.png");
+  -webkit-mask-image: url("/Wedding-Invitation-2028/assets/aistudio/Shubho%20Bibaha.png");
+  mask-image: url("/Wedding-Invitation-2028/assets/aistudio/Shubho%20Bibaha.png");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -677,6 +677,7 @@ html[lang="bn"] h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .entrance-img-shimmer::after,
   .entrance-text-shimmer {
     animation: none;
@@ -738,10 +739,13 @@ html[lang="bn"] h3 {
 }
 
 @keyframes hashtag-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     text-shadow: 0 0 8px rgba(216, 194, 154, 0.45);
     filter: brightness(1);
   }
+
   50% {
     text-shadow: 0 0 22px rgba(255, 249, 239, 0.95), 0 0 10px rgba(216, 194, 154, 0.85);
     filter: brightness(1.25);
@@ -753,6 +757,7 @@ html[lang="bn"] h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .couple-photo-flip,
   .couple-bio-from-left,
   .couple-bio-from-right,

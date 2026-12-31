@@ -150,6 +150,9 @@ export interface WeddingData {
   assetInventory: AssetCredit[];
 }
 
+
+const assetUrl = (path: string): string =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 export const WEDDING_DATA: WeddingData = {
   monogram: 'RS',
   preferredOrder: 'bride-first',
@@ -162,9 +165,9 @@ export const WEDDING_DATA: WeddingData = {
     parentsBn: 'শ্রী সমীরেন্দ্র বিশ্বাস ও শ্রীমতী লিপিকা বিশ্বাস',
     bio: 'A beautiful blend of intellect, grace and kindness, she carries a heart that feels deeply and cares endlessly. With a soft spot for furry friends, a love for flowers and an unmistakable zest for celebrations, she brings warmth and sunshine wherever she goes.',
     photo: {
-      webp: '/assets/images/bride.webp',
-      jpg: '/assets/images/bride.jpg',
-      thumbJpg: '/assets/images/bride-md.jpg',
+      webp: assetUrl('assets/images/bride.webp'),
+      jpg: assetUrl('assets/images/bride.jpg'),
+      thumbJpg: assetUrl('assets/images/bride-md.jpg'),
       originalFilename: 'Bride.jpeg',
       alt: 'Portrait of the bride, Sreejonee Biswas',
     },
@@ -177,9 +180,9 @@ export const WEDDING_DATA: WeddingData = {
     parentsBn: 'শ্রী নিশীথ কুমার মিত্র ও শ্রীমতী মহুয়া মিত্র',
     bio: 'A curious soul with a love for technology, photography and travelling, he finds happiness in exploring the little wonders of life. Hardworking by nature and a hopeless romantic at heart, he is endlessly in love with his bride and takes the greatest pride in being her biggest admirer and cheerleader.',
     photo: {
-      webp: '/assets/images/groom.webp',
-      jpg: '/assets/images/groom.jpg',
-      thumbJpg: '/assets/images/groom-md.jpg',
+      webp: assetUrl('assets/images/groom.webp'),
+      jpg: assetUrl('assets/images/groom.jpg'),
+      thumbJpg: assetUrl('assets/images/groom-md.jpg'),
       originalFilename: 'Groom.jpeg',
       alt: 'Portrait of the groom, Rohit Mitra',
     },
@@ -224,7 +227,7 @@ export const WEDDING_DATA: WeddingData = {
 
   music: {
     title: 'Sacred Ghazal',
-    src: '/assets/aistudio/Sacred_Ghazal_d0923517.mp3',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/Sacred_Ghazal_d0923517.mp3`,
     approvedForWebsiteAndVideo: true,
   },
 
@@ -237,7 +240,7 @@ export const WEDDING_DATA: WeddingData = {
     title: 'The Wedding Celebration of Sreejonee & Rohit',
     description:
       'Sunday, 20th February, 2028 (7th Falgun, 1434 Bangabda) · 7:00 pm onwards · PARKSTONE, Kolkata',
-    previewImage: '/assets/images/og-preview.jpg',
+    previewImage: assetUrl('assets/images/og-preview.jpg'),
     domain: null,
   },
 
@@ -327,9 +330,9 @@ export const WEDDING_DATA: WeddingData = {
   gallery: [
     {
       id: 'couple-1',
-      webp: '/assets/images/couple-1.webp',
-      jpg: '/assets/images/couple-1.jpg',
-      thumbJpg: '/assets/images/couple-1-md.jpg',
+      webp: assetUrl('assets/images/couple-1.webp'),
+      jpg: assetUrl('assets/images/couple-1.jpg'),
+      thumbJpg: assetUrl('assets/images/couple-1-md.jpg'),
       originalFilename: 'Couple 1.jpeg',
       alt: 'Sreejonee and Rohit standing together in their college classroom',
       caption: 'Where it all began — their first photograph together in college.',
@@ -337,9 +340,9 @@ export const WEDDING_DATA: WeddingData = {
     },
     {
       id: 'couple-2',
-      webp: '/assets/images/couple-2.webp',
-      jpg: '/assets/images/couple-2.jpg',
-      thumbJpg: '/assets/images/couple-2-md.jpg',
+      webp: assetUrl('assets/images/couple-2.webp'),
+      jpg: assetUrl('assets/images/couple-2.jpg'),
+      thumbJpg: assetUrl('assets/images/couple-2-md.jpg'),
       originalFilename: 'Couple 2.jpeg',
       alt: 'Sreejonee and Rohit smiling together with snow-covered mountains behind them in Manali',
       caption: 'A magical winter memory from Manali, where they witnessed snowfall together for the first time.',
@@ -347,9 +350,9 @@ export const WEDDING_DATA: WeddingData = {
     },
     {
       id: 'couple-yes',
-      webp: '/assets/aistudio/Couple_Photo_3_08d9d1a2.jpg',
-      jpg: '/assets/aistudio/Couple_Photo_3_08d9d1a2.jpg',
-      thumbJpg: '/assets/aistudio/Couple_Photo_3_08d9d1a2.jpg',
+      webp: assetUrl('assets/aistudio/Couple_Photo_3_08d9d1a2.jpg'),
+      jpg: assetUrl('assets/aistudio/Couple_Photo_3_08d9d1a2.jpg'),
+      thumbJpg: assetUrl('assets/aistudio/Couple_Photo_3_08d9d1a2.jpg'),
       originalFilename: 'Couple_Photo_3_08d9d1a2.jpg',
       alt: 'Sreejonee and Rohit smiling together while showing their rings outdoors',
       caption: 'And Then, She Said Yes…',
@@ -357,9 +360,9 @@ export const WEDDING_DATA: WeddingData = {
     },
     {
       id: 'couple-3',
-      webp: '/assets/images/couple-3.webp',
-      jpg: '/assets/images/couple-3.jpg',
-      thumbJpg: '/assets/images/couple-3-md.jpg',
+      webp: assetUrl('assets/images/couple-3.webp'),
+      jpg: assetUrl('assets/images/couple-3.jpg'),
+      thumbJpg: assetUrl('assets/images/couple-3-md.jpg'),
       originalFilename: 'Couple 3.jpeg',
       alt: 'Sreejonee and Rohit smiling at each other beneath a floral arch at their engagement',
       caption: 'The Day They Made It Official',
@@ -369,18 +372,18 @@ export const WEDDING_DATA: WeddingData = {
 
   videos: {
     landscape: {
-      src: '/assets/videos/royal-bengali-wedding-landscape.mp4',
+      src: assetUrl('assets/videos/royal-bengali-wedding-landscape.mp4'),
       label: 'Invitation Film',
       resolution: '1920 × 1080 (16:9)',
       durationSeconds: 37,
-      poster: '/assets/images/og-preview.jpg',
+      poster: assetUrl('assets/images/og-preview.jpg'),
     },
     portrait: {
-      src: '/assets/videos/royal-bengali-wedding-portrait.mp4',
+      src: assetUrl('assets/videos/royal-bengali-wedding-portrait.mp4'),
       label: 'Story Film',
       resolution: '1080 × 1920 (9:16)',
       durationSeconds: 37,
-      poster: '/assets/images/video-portrait-poster.jpg',
+      poster: assetUrl('assets/images/video-portrait-poster.jpg'),
     },
     storyboard: [
       { scene: 'Rajbari exterior', seconds: 5 },

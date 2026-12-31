@@ -63,18 +63,16 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 overflow-hidden bg-[#2B0910] transition-opacity duration-1000 ${
-        stage === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-50 overflow-hidden bg-[#2B0910] transition-opacity duration-1000 ${stage === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
       role="dialog"
       aria-modal="true"
       aria-label="Grand Entrance to the wedding invitation of Sreejonee Biswas and Rohit Mitra"
     >
       {/* Camera wrapper */}
       <div
-        className={`door-camera relative flex h-full w-full items-center justify-center ${
-          stage !== 'closed' && !prefersReducedMotion ? 'is-entering' : ''
-        }`}
+        className={`door-camera relative flex h-full w-full items-center justify-center ${stage !== 'closed' && !prefersReducedMotion ? 'is-entering' : ''
+          }`}
       >
         {/* LAYER 1: Deep glowing courtyard interior revealed behind doors */}
         <div
@@ -86,9 +84,8 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
         >
           {/* Interior golden light bloom */}
           <div
-            className={`absolute inset-0 transition-opacity duration-[1800ms] ${
-              stage !== 'closed' ? 'opacity-100' : 'opacity-65'
-            }`}
+            className={`absolute inset-0 transition-opacity duration-[1800ms] ${stage !== 'closed' ? 'opacity-100' : 'opacity-65'
+              }`}
             style={{
               background:
                 'radial-gradient(circle at 50% 46%, rgba(255,249,239,0.92) 0%, rgba(217,155,38,0.45) 32%, transparent 66%)',
@@ -101,20 +98,18 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
             />
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center">
               <div
-                className={`relative w-64 max-w-[85%] overflow-hidden sm:w-80 md:w-96 ${
-                  prefersReducedMotion ? '' : 'entrance-img-shimmer'
-                }`}
+                className={`relative w-64 max-w-[85%] overflow-hidden sm:w-80 md:w-96 ${prefersReducedMotion ? '' : 'entrance-img-shimmer'
+                  }`}
               >
                 <img
-                  src="/assets/aistudio/Shubho%20Bibaha.png"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/Shubho%20Bibaha.png`}
                   alt="Shubho Bibaha"
                   className="block h-auto w-full object-contain"
                 />
               </div>
               <p
-                className={`mt-3 text-base font-bold tracking-wider sm:text-xl ${
-                  prefersReducedMotion ? 'text-[#B88945]' : 'entrance-text-shimmer'
-                }`}
+                className={`mt-3 text-base font-bold tracking-wider sm:text-xl ${prefersReducedMotion ? 'text-[#B88945]' : 'entrance-text-shimmer'
+                  }`}
                 lang="sa"
               >
                 ॥ श्री गणेशाय नमः ॥
@@ -158,9 +153,8 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
 
         {/* LAYER 6: Central Symmetrical Carved Double Doors */}
         <div
-          className={`door-stage relative z-20 flex h-[78vh] w-[90vw] max-w-[560px] sm:h-[82vh] sm:max-w-[600px] ${
-            stage !== 'closed' && !prefersReducedMotion ? 'is-opening' : ''
-          }`}
+          className={`door-stage relative z-20 flex h-[78vh] w-[90vw] max-w-[560px] sm:h-[82vh] sm:max-w-[600px] ${stage !== 'closed' && !prefersReducedMotion ? 'is-opening' : ''
+            }`}
           style={{
             boxShadow: '0 0 0 10px #3E0F19, 0 0 0 12px rgba(184,137,69,0.7), 0 32px 90px rgba(15,2,5,0.85)',
           }}
@@ -170,9 +164,8 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
             type="button"
             onClick={triggerOpen}
             aria-label="Tap on the door to enter the wedding invitation"
-            className={`door-leaf-left h-full w-1/2 cursor-pointer p-0 text-left focus-visible:outline-offset-[-6px] ${
-              stage !== 'closed' ? 'pointer-events-none' : ''
-            }`}
+            className={`door-leaf-left h-full w-1/2 cursor-pointer p-0 text-left focus-visible:outline-offset-[-6px] ${stage !== 'closed' ? 'pointer-events-none' : ''
+              }`}
           >
             <CarvedDoorLeaf side="left" />
           </button>
@@ -182,9 +175,8 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
             type="button"
             onClick={triggerOpen}
             aria-label="Tap on the door to enter the wedding invitation"
-            className={`door-leaf-right h-full w-1/2 cursor-pointer p-0 text-left focus-visible:outline-offset-[-6px] ${
-              stage !== 'closed' ? 'pointer-events-none' : ''
-            }`}
+            className={`door-leaf-right h-full w-1/2 cursor-pointer p-0 text-left focus-visible:outline-offset-[-6px] ${stage !== 'closed' ? 'pointer-events-none' : ''
+              }`}
           >
             <CarvedDoorLeaf side="right" />
           </button>
@@ -192,9 +184,8 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
 
         {/* Minimal floating tap cue — no box or monogram, clicks pass straight to the doors */}
         <div
-          className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ${
-            stage !== 'closed' ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
-          }`}
+          className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ${stage !== 'closed' ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
+            }`}
           aria-hidden="true"
         >
           <p className="font-monogram inline-block rounded-full border border-[#D8C29A]/55 bg-[#2B0910]/45 px-6 py-2.5 text-sm font-semibold tracking-[0.2em] text-[#FFF9EF] shadow-[0_8px_28px_-6px_rgba(15,2,5,0.7)] backdrop-blur-md sm:px-8 sm:py-3 sm:text-base">
