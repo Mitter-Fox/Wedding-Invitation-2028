@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { WEDDING_DATA } from '../data/wedding';
 import { BENGALI_COPY, type SiteLang } from '../data/translations';
@@ -133,9 +134,10 @@ export const GallerySection: React.FC<{ lang?: SiteLang }> = ({ lang = 'en' }) =
       </div>
 
       {/* Full-screen accessible Lightbox with swipe + keyboard control */}
-      {activeIndex !== null && (
+      {activeIndex !== null && createPortal(
+        (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1F060B]/95 p-4 pt-18 text-[#F2E8D8] sm:p-6 sm:pt-20"
+          className="gallery-lightbox fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#1F060B]/95 p-4 pt-18 text-[#F2E8D8] sm:p-6 sm:pt-20"
           role="dialog"
           aria-modal="true"
           aria-label="Full-screen photo gallery viewer"
@@ -154,7 +156,7 @@ export const GallerySection: React.FC<{ lang?: SiteLang }> = ({ lang = 'en' }) =
           }}
         >
           {/* Top bar */}
-          <div className="flex w-full max-w-4xl shrink-0 items-center justify-between pb-3">
+          <div className="gallery-lightbox-topbar flex w-full max-w-4xl shrink-0 items-center justify-between pb-3">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8C29A]">
               {isBn
                 ? `${BENGALI_COPY.gallery.photoLabel} ${activeIndex + 1} / ${photos.length}`
@@ -172,7 +174,7 @@ export const GallerySection: React.FC<{ lang?: SiteLang }> = ({ lang = 'en' }) =
 
           {/* Center stage: fixed-position arrows + uniform cropped frame + always-visible caption */}
           <div
-            className="flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-4 min-h-0"
+            className="gallery-lightbox-stage flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-4 min-h-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex w-full items-center justify-between gap-2 sm:gap-6">
@@ -186,18 +188,13 @@ export const GallerySection: React.FC<{ lang?: SiteLang }> = ({ lang = 'en' }) =
               </button>
 
               {/* Uniform 3:4 cropped frame so all photos share the exact same dimensions */}
-              <div className="relative aspect-[3/4] h-[52vh] max-h-[520px] max-w-[66vw] shrink-0 overflow-hidden border border-[#B88945]/80 bg-[#2B0910] sm:h-[60vh]">
-                <picture className="block h-full w-full">
-                  {photos[activeIndex].webp.endsWith('.webp') && (
-                    <source srcSet={photos[activeIndex].webp} type="image/webp" />
-                  )}
-                  <img
-                    src={photos[activeIndex].jpg}
-                    alt={photos[activeIndex].alt}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </picture>
+              <div key={photos[activeIndex].id} className={`gallery-photo-transition gallery-lightbox-frame relative aspect-[3/4] h-[52vh] max-h-[520px] max-w-[66vw] shrink-0 overflow-hidden border border-[#B88945]/80 bg-[#2B0910] sm:h-[60vh] ${photos[activeIndex].aspect === '2 / 3' ? 'gallery-lightbox-frame--portrait' : ''}`}>
+                <img
+                  src={photos[activeIndex].jpg}
+                  alt={photos[activeIndex].alt}
+                  referrerPolicy="no-referrer"
+                  className="gallery-lightbox-image block h-full w-full object-contain object-top"
+                />
               </div>
 
               <button
@@ -221,6 +218,8 @@ export const GallerySection: React.FC<{ lang?: SiteLang }> = ({ lang = 'en' }) =
             Use arrow keys, swipe left/right, or press Escape to close
           </p>
         </div>
+        ),
+        document.body,
       )}
     </section>
   );
