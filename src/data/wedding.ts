@@ -23,7 +23,7 @@ export interface WeddingFunction {
   dressCode: string | null;
   accentSwatch: string | null;
   guestGroups: string[]; // empty means open to all guest groups
-  motif: 'alpona' | 'lotus' | 'holud' | 'topor';
+  motif: 'alpona' | 'lotus' | 'holud' | 'topor' | 'food' | 'mehndi' | 'dristi' | 'garlands' | 'vermillion' | 'banquet' | 'couple';
 }
 
 export interface GalleryPhoto {
@@ -263,7 +263,7 @@ export const WEDDING_DATA: WeddingData = {
       dressCode: null,
       accentSwatch: null,
       guestGroups: [],
-      motif: 'alpona',
+      motif: 'food',
     },
     {
       id: 'mehndi',
@@ -283,7 +283,7 @@ export const WEDDING_DATA: WeddingData = {
       dressCode: null,
       accentSwatch: null,
       guestGroups: [],
-      motif: 'lotus',
+      motif: 'mehndi',
     },
     {
       id: 'haldi',
@@ -307,14 +307,14 @@ export const WEDDING_DATA: WeddingData = {
     },
     {
       id: 'wedding-ceremony',
-      order: 4,
+      order: 9,
       nameEn: 'The Wedding Ceremony',
       nameBn: 'শুভ বিবাহ',
       dateDisplay: '20th February, 2028',
       weekday: 'Sunday',
       isoDate: '2028-02-20',
-      startTimeDisplay: '07:00 pm onwards (19:00 IST)',
-      startIso: '2028-02-20T19:00:00+05:30',
+      startTimeDisplay: '09:00 pm',
+      startIso: '2028-02-20T21:00:00+05:30',
       endTimeDisplay: null,
       endIso: null,
       calendarEndIso: null,
@@ -323,7 +323,19 @@ export const WEDDING_DATA: WeddingData = {
       dressCode: null,
       accentSwatch: '#A52B32',
       guestGroups: [],
-      motif: 'topor',
+      motif: 'couple',
+    },
+    {
+      id: 'shubho-dristi', order: 5, nameEn: 'Shubho Dristi', nameBn: 'শুভ দৃষ্টি', dateDisplay: '20th February, 2028', weekday: 'Sunday', isoDate: '2028-02-20', startTimeDisplay: '07:15 pm', startIso: '2028-02-20T19:15:00+05:30', endTimeDisplay: null, endIso: null, calendarEndIso: null, venue: 'PARKSTONE, Kolkata', mapsUrl: 'https://maps.app.goo.gl/dqsr4Uj7c3Rj5Qkz5', dressCode: null, accentSwatch: '#D8C29A', guestGroups: [], motif: 'garlands',
+    },
+    {
+      id: 'seven-rounds-garlands', order: 6, nameEn: 'Seven Rounds and Exchange of Garlands', nameBn: 'সাত পাক ও মালা বদল', dateDisplay: '20th February, 2028', weekday: 'Sunday', isoDate: '2028-02-20', startTimeDisplay: '07:45 pm', startIso: '2028-02-20T19:45:00+05:30', endTimeDisplay: null, endIso: null, calendarEndIso: null, venue: 'PARKSTONE, Kolkata', mapsUrl: 'https://maps.app.goo.gl/dqsr4Uj7c3Rj5Qkz5', dressCode: null, accentSwatch: '#D8C29A', guestGroups: [], motif: 'dristi',
+    },
+    {
+      id: 'sacred-vermillion', order: 7, nameEn: 'Sacred Vermillion', nameBn: 'সিঁদুর দান', dateDisplay: '20th February, 2028', weekday: 'Sunday', isoDate: '2028-02-20', startTimeDisplay: '08:00 pm', startIso: '2028-02-20T20:00:00+05:30', endTimeDisplay: null, endIso: null, calendarEndIso: null, venue: 'PARKSTONE, Kolkata', mapsUrl: 'https://maps.app.goo.gl/dqsr4Uj7c3Rj5Qkz5', dressCode: null, accentSwatch: '#A52B32', guestGroups: [], motif: 'vermillion',
+    },
+    {
+      id: 'wedding-banquet', order: 8, nameEn: 'Wedding Banquet', nameBn: 'নৈশভোজ', dateDisplay: '20th February, 2028', weekday: 'Sunday', isoDate: '2028-02-20', startTimeDisplay: '08:00 pm', startIso: '2028-02-20T20:00:00+05:30', endTimeDisplay: null, endIso: null, calendarEndIso: null, venue: 'PARKSTONE, Kolkata', mapsUrl: 'https://maps.app.goo.gl/dqsr4Uj7c3Rj5Qkz5', dressCode: null, accentSwatch: '#D8C29A', guestGroups: [], motif: 'banquet',
     },
   ],
 

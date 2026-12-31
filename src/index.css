@@ -35,6 +35,13 @@
     font-weight: 200;
   }
 
+  /* Keep every page section bounded by the visual viewport on phones. */
+  #root {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
   button {
     font-family: var(--font-ui);
   }
@@ -203,6 +210,146 @@ html[lang="bn"] h3 {
   background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
 }
 
+.haldi-details > p:not(:last-child) {
+  display: none;
+}
+
+@keyframes festivityTitleShimmer {
+  0%, 100% { text-shadow: 0 0 0 rgba(216, 194, 154, 0); }
+  50% { text-shadow: 0 0 16px rgba(255, 249, 239, 0.9), 0 0 28px rgba(216, 194, 154, 0.7); }
+}
+
+.group:hover .festivity-title-shimmer {
+  text-shadow: 0 0 14px rgba(255, 249, 239, 0.85), 0 0 26px rgba(216, 194, 154, 0.65);
+}
+
+/* Dividers draw in with their parent reveal, then keep a restrained living glow. */
+.reveal-section:not(.is-visible) .ornamental-divider {
+  opacity: 0;
+  clip-path: inset(0 50% 0 50%);
+}
+
+.reveal-section.is-visible .ornamental-divider {
+  animation: dividerReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) both, dividerGlow 4.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes dividerReveal {
+  from { opacity: 0; clip-path: inset(0 50% 0 50%); transform: scaleX(0.7); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: scaleX(1); }
+}
+
+@keyframes dividerGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(216, 194, 154, 0)); }
+  50% { filter: drop-shadow(0 0 5px rgba(216, 194, 154, 0.7)); }
+}
+
+.cursor-glow {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 249, 239, 0.75) 0%, rgba(216, 194, 154, 0.3) 35%, transparent 72%);
+  filter: blur(2px);
+}
+
+.header-monogram {
+  filter: brightness(1.22) contrast(1.16) drop-shadow(0 0 5px rgba(216, 194, 154, 0.42));
+  transition: filter 500ms ease, transform 500ms ease;
+}
+
+.header-monogram:hover {
+  filter: brightness(1.32) contrast(1.2) drop-shadow(0 0 8px rgba(216, 194, 154, 0.62));
+  transform: scale(1.04);
+}
+
+.cursor-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #FFF9EF;
+  box-shadow: 0 0 8px 2px rgba(216, 194, 154, 0.95);
+  animation: cursorSparkleFade 500ms ease-out forwards;
+}
+
+.countdown-tile:hover .digit-roll-stage {
+  color: #fff9ef;
+  text-shadow: 0 0 4px rgba(255, 249, 239, 0.65), 0 0 9px rgba(216, 194, 154, 0.4);
+  animation: countdownNumberGlow 1.25s ease-in-out infinite;
+}
+
+.countdown-tile:hover .digit-roll-stage::after {
+  content: attr(data-reflection);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  transform: scaleY(-0.65);
+  transform-origin: top;
+  opacity: 0.18;
+  filter: blur(1px);
+  background: linear-gradient(to bottom, rgba(255, 249, 239, 0.75), transparent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.countdown-tile:hover .font-bn-body,
+.countdown-tile:hover > span:last-child {
+  text-shadow: 0 0 5px rgba(216, 194, 154, 0.8), 0 0 10px rgba(165, 43, 50, 0.55);
+}
+
+.countdown-tile {
+  background: rgba(43, 9, 16, 0.45);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.countdown-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/Wedding-Invitation-2028/assets/aistudio/Background%20pattern.png") center / 180px 180px repeat;
+  opacity: 0.1;
+  filter: blur(2px);
+}
+
+.countdown-tile::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -24px;
+  height: 34px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90px 28px at 50% 50%, rgba(255, 249, 239, 0.55), rgba(216, 194, 154, 0.2) 42%, transparent 76%);
+  filter: blur(16px);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.countdown-tile:hover::after {
+  opacity: 0.7;
+}
+
+@keyframes countdownNumberGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+
+@keyframes cursorSparkleFade {
+  from { opacity: 0.95; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+  to { opacity: 0; transform: translate(-50%, calc(-50% - 14px)) rotate(45deg) scale(0.2); }
+}
+
 /* Antique double-rule stationery frame */
 .stationery-frame {
   position: relative;
@@ -217,6 +364,26 @@ html[lang="bn"] h3 {
 .door-stage {
   perspective: 1800px;
   transform-style: preserve-3d;
+  /* Keep the carved doors proportionate on narrow screens. The previous
+     viewport-height sizing made the leaves tall and visibly squeezed. */
+  aspect-ratio: 520 / 620;
+  height: auto;
+}
+
+@media (max-width: 639px) {
+  .door-stage {
+    /* Leave a small, reliable gutter on every phone, including devices with
+       short browser viewports and large safe-area insets. */
+    width: min(90vw, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (min-width: 640px) {
+  .door-stage {
+    aspect-ratio: auto;
+    height: 82vh;
+  }
 }
 
 .door-leaf-left {
@@ -248,6 +415,81 @@ html[lang="bn"] h3 {
 
 .door-camera.is-entering {
   transform: scale(1.22);
+}
+
+.entrance-butterfly {
+  position: absolute;
+  left: 50%;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--butterfly-color);
+  filter: drop-shadow(0 0 8px rgba(255, 249, 239, 0.65));
+  animation: butterflyFly 2.8s cubic-bezier(0.18, 0.72, 0.22, 1) var(--butterfly-delay) both;
+}
+
+.entrance-butterfly-svg {
+  width: 2.2rem;
+  height: 1.8rem;
+}
+
+.butterfly-wing-left,
+.butterfly-wing-right {
+  transform-box: fill-box;
+  animation: butterflyWingFlap 180ms ease-in-out infinite alternate;
+}
+
+.butterfly-wing-left { transform-origin: right center; }
+.butterfly-wing-right { transform-origin: left center; }
+
+@keyframes butterflyWingFlap {
+  from { transform: scaleX(1) rotateY(0deg); }
+  to { transform: scaleX(0.22) rotateY(20deg); }
+}
+
+.ambient-butterfly {
+  position: absolute;
+  width: 28px;
+  height: 24px;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 249, 239, 0.45));
+  width: 18px;
+  height: 15px;
+  animation-duration: 5.2s;
+  animation-iteration-count: infinite;
+}
+
+.ambient-butterfly svg { width: 100%; height: 100%; }
+@keyframes ambientButterflyDrift {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(-8deg); }
+  12%, 78% { opacity: .8; }
+  100% { opacity: 0; transform: translate(28vw, -18vh) scale(.9) rotate(18deg); }
+}
+
+.ambient-butterfly-path-2 { animation-name: ambientButterflyDriftTwo; }
+.ambient-butterfly-path-3 { animation-name: ambientButterflyDriftThree; }
+.ambient-butterfly-path-4 { animation-name: ambientButterflyDriftFour; }
+
+@keyframes ambientButterflyDriftTwo {
+  0% { opacity: 0; transform: translate(0, 0) scale(.35); }
+  15%, 76% { opacity: .75; }
+  100% { opacity: 0; transform: translate(-25vw, 22vh) scale(1.1) rotate(-24deg); }
+}
+@keyframes ambientButterflyDriftThree {
+  0% { opacity: 0; transform: translate(0, 0) scale(.45); }
+  15%, 80% { opacity: .8; }
+  100% { opacity: 0; transform: translate(18vw, 26vh) scale(.8) rotate(32deg); }
+}
+@keyframes ambientButterflyDriftFour {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+  10%, 74% { opacity: .72; }
+  100% { opacity: 0; transform: translate(-18vw, -28vh) scale(1.05) rotate(-16deg); }
+}
+
+@keyframes butterflyFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.08) rotate(-12deg); }
+  12% { opacity: 1; }
+  55% { transform: translate(calc(var(--butterfly-x) * 0.25), calc(var(--butterfly-y) * 0.25)) scale(1.7) rotate(10deg); }
+  100% { opacity: 0; transform: translate(var(--butterfly-x), var(--butterfly-y)) scale(3.8) rotate(-18deg); }
 }
 
 /* Subtle lantern sway and candle flicker */
@@ -468,7 +710,25 @@ html[lang="bn"] h3 {
 }
 
 .is-playing-monogram .monogram-final-img {
-  animation: monogramFinalReveal 4.2s linear 0.2s 1 forwards;
+  animation: monogramFinalReveal 4.2s linear 0.2s 1 forwards, monogramLightFadeOut 1.2s ease-in 17.8s 1 forwards;
+}
+
+.monogram-dark-transition {
+  opacity: 0;
+}
+
+.is-playing-monogram .monogram-dark-transition {
+  animation: monogramDarkCrossfade 14s ease-in-out 4.4s 1 forwards;
+}
+
+@keyframes monogramDarkCrossfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes monogramLightFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 /* Smooth staggered Red -> Yellow Teeka reveal on the invitation card */
@@ -592,6 +852,10 @@ html[lang="bn"] h3 {
     transform: none !important;
   }
 
+  .monogram-dark-transition {
+    opacity: 1 !important;
+  }
+
   .teeka-dot-red,
   .teeka-dot-yellow {
     animation: none !important;
@@ -621,6 +885,116 @@ html[lang="bn"] h3 {
   .reveal-section {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #root > div > header,
+  #root > div > footer,
+  #root > div > main > * {
+    display: none !important;
+  }
+
+  #root > div > main,
+  #root > div > main > #invitation {
+    display: block !important;
+  }
+
+  .print-invitation,
+  .print-invitation * {
+    visibility: visible !important;
+  }
+
+  #root,
+  #root > div,
+  #root > div > main,
+  #invitation,
+  #invitation > .print-invitation {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid-page !important;
+  }
+
+  .print-invitation {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    color: #641D2B !important;
+    background-color: #F2E8D8 !important;
+    box-shadow: none !important;
+    break-inside: auto;
+    /* Fit the complete invitation card on one A4 sheet without affecting the web view. */
+    zoom: 0.80;
+    width: 100% !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-directions-link {
+    display: inline !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #641D2B !important;
+    text-decoration: underline !important;
+  }
+
+  .print-directions-link svg {
+    display: none !important;
+  }
+
+  #root > div > main > #invitation {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: visible !important;
+  }
+
+  #invitation:has(.print-invitation) > * {
+    display: none !important;
+  }
+
+  #invitation:has(.print-invitation) > div:has(.print-invitation),
+  #invitation:has(.print-invitation) > div:has(.print-invitation) > .print-invitation {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  #invitation:has(.print-invitation) > div:has(.print-invitation) > *:not(.print-invitation) {
+    display: none !important;
+  }
+
+  .print-invitation {
+    display: block !important;
   }
 }
 
@@ -692,7 +1066,7 @@ html[lang="bn"] h3 {
   backface-visibility: hidden;
 }
 
-.reveal-section.is-visible .couple-photo-flip {
+.couple-photo-flip.is-couple-visible {
   opacity: 1;
   transform: perspective(1000px) rotateY(0deg) scale(1);
 }
@@ -709,8 +1083,8 @@ html[lang="bn"] h3 {
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, opacity 0.65s ease 0.65s;
 }
 
-.reveal-section.is-visible .couple-bio-from-left,
-.reveal-section.is-visible .couple-bio-from-right {
+.couple-bio-from-left.is-couple-visible,
+.couple-bio-from-right.is-couple-visible {
   opacity: 1;
   transform: translateX(0);
 }

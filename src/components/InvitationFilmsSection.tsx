@@ -18,12 +18,12 @@ export const InvitationFilmsSection: React.FC<{ lang?: SiteLang }> = ({ lang = '
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-3 right-3 z-0 hidden items-center justify-between lg:flex xl:left-6 xl:right-6"
+        className="pointer-events-none absolute inset-y-0 left-[3%] right-[3%] z-0 hidden items-center justify-between lg:flex xl:left-[3%] xl:right-[3%]"
       >
-        <KhorkhoriWindow className="h-44 w-22 opacity-85" />
-        <KhorkhoriWindow className="h-44 w-22 opacity-85" />
+        <KhorkhoriWindow className="h-52 w-26 opacity-85" />
+        <KhorkhoriWindow className="h-52 w-26 opacity-85" />
       </div>
-      <div className="mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#D8C29A]">
             {isBn

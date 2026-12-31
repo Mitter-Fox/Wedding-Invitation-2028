@@ -193,7 +193,7 @@ export const OrnamentalDivider: React.FC<{
   className?: string;
   color?: string;
 }> = ({ className = 'w-56 h-6 mx-auto', color = '#B88945' }) => (
-  <svg viewBox="0 0 280 28" fill="none" className={className} aria-hidden="true">
+  <svg viewBox="0 0 280 28" fill="none" className={`ornamental-divider ${className}`} aria-hidden="true">
     <line x1="8" y1="14" x2="108" y2="14" stroke={color} strokeWidth="1" opacity="0.75" />
     <line x1="172" y1="14" x2="272" y2="14" stroke={color} strokeWidth="1" opacity="0.75" />
     <circle cx="116" cy="14" r="2" fill={color} opacity="0.8" />
@@ -284,9 +284,19 @@ export const ShankhaLotusMotif: React.FC<{
  * Small single-motif emblem for each wedding function card.
  */
 export const FunctionMotifIcon: React.FC<{
-  motif: 'alpona' | 'lotus' | 'holud' | 'topor';
+  motif: 'alpona' | 'lotus' | 'holud' | 'topor' | 'food' | 'mehndi' | 'dristi' | 'garlands' | 'vermillion' | 'banquet' | 'couple';
   color?: string;
 }> = ({ motif, color = '#B88945' }) => {
+  const customPaths: Record<string, string[]> = {
+    food: ['M8 22q12-7 24 0', 'M10 22q2 8 10 8t10-8', 'M9 22h22', 'M14 18q1-5 6-5t6 5', 'M16 15q2-4 4 0M21 15q2-4 4 0', 'M25 10q3-2 5 1l-2 2-3-1', 'M28 13l3 1', 'M13 31h14'],
+    mehndi: ['M14 35c0-5-1-9-1-13l-4-9c-1-2 2-4 3-2l4 7V7c0-2 3-2 3 0v10V5c0-2 3-2 3 0v12l1-10c0-2 3-2 3 0v11l2-7c1-2 4-1 3 2l-2 12c-1 6-5 9-10 10Z', 'M14 25q6-5 14 0M15 29q5-4 12 0', 'M17 22l3 3 3-3M18 28l2 3 2-3', 'M16 18h2M22 18h2M26 20h2'],
+    dristi: ['M20 20C14 18 9 14 11 10c2-3 6-2 9 3c-1-6 1-10 5-10c4 1 4 6 1 11c5-3 9-2 10 2c0 4-5 6-11 5c4 4 4 8 1 10c-4 1-6-3-6-8c-3 5-7 6-10 3c-2-3 1-6 6-6Z', 'M20 16v8M16 20h8', 'M20 24q-2 5 0 9M16 31h8', 'M20 18a3 3 0 1 0 0-6a3 3 0 1 0 0 6Z'],
+    garlands: ['M20 5C17 10 8 15 8 23c0 5 6 7 12 1 6 6 12 4 12-1 0-8-9-13-12-18Z', 'M20 5v19', 'M14 18q6-5 12 0', 'M20 24l-3 4M20 24l3 4'],
+    vermillion: ['M17 7h6l2 3-2 2h-6l-2-2 2-3Z', 'M15 12q5 3 10 0l2 5q-2 3-7 3t-7-3l2-5Z', 'M11 20q9 4 18 0l3 5q-3 6-12 6t-12-6l3-5Z', 'M9 26h22M10 29h20', 'M14 15h12M12 23h16', 'M18 5h4M16 10h8', 'M12 34h16'],
+    banquet: ['M5 29h30M8 25h24M10 29v5M30 29v5', 'M10 18h8v7h-8zM22 16h8v9h-8z', 'M12 15q2-5 4 0M24 13q2-5 4 0', 'M11 20h6M23 18h6M12 22h4M24 20h4', 'M14 11q3-3 6 0M25 9q3-3 6 0', 'M7 25q2-4 4 0M29 25q2-4 4 0'],
+    couple: ['M20 34C16 29 7 24 7 16c0-5 6-8 10-3l3 3 3-3c4-5 10-2 10 3c0 8-9 13-13 18Z', 'M15 25l5-8 5 8-5 4-5-4Z', 'M20 17v12', 'M17 25h6'],
+  };
+  if (customPaths[motif]) return <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke={color} strokeOpacity=".25" />{customPaths[motif].map((path) => <path key={path} d={path} stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />)}</svg>;
   if (motif === 'alpona') {
     return (
       <svg viewBox="0 0 40 40" fill="none" className="w-8 h-8" aria-hidden="true">
@@ -318,14 +328,15 @@ export const FunctionMotifIcon: React.FC<{
   if (motif === 'holud') {
     return (
       <svg viewBox="0 0 40 40" fill="none" className="w-8 h-8" aria-hidden="true">
-        <circle cx="20" cy="20" r="7" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="1.2" />
+        <circle cx="20" cy="20" r="7" stroke={color} strokeWidth="1.2" />
         {Array.from({ length: 10 }).map((_, i) => (
           <path
             key={i}
             transform={`rotate(${i * 36} 20 20)`}
             d="M20 5 C22 8 22 11 20 13 C18 11 18 8 20 5 Z"
-            fill={color}
-            fillOpacity="0.5"
+            fill="none"
+            stroke={color}
+            strokeWidth="0.9"
           />
         ))}
       </svg>

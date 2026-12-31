@@ -23,6 +23,18 @@ const PETAL_SPECS = [
   { left: '84%', x: '-32px', rot: '200deg', dur: '10.8s', delay: '1.4s', size: 11, color: '#FFF9EF' },
 ];
 
+const BUTTERFLY_SPECS = Array.from({ length: 100 }, (_, index) => {
+  const angle = (index * 137.5 * Math.PI) / 180;
+  const palette = ['#641D2B', '#A52B32', '#B88945', '#D8C29A', '#FFF9EF', '#D99B26'];
+  return {
+    x: `${Math.sin(angle) * (42 + (index % 5) * 9)}vw`,
+    y: `${Math.cos(angle) * (34 + (index % 4) * 8)}vh`,
+    delay: `${(index % 18) * 0.045}s`,
+    color: palette[index % palette.length],
+    scale: 0.55 + (index % 5) * 0.14,
+  };
+});
+
 export const GrandEntrance: React.FC<GrandEntranceProps> = ({
   onEnter,
   prefersReducedMotion,
@@ -151,9 +163,40 @@ export const GrandEntrance: React.FC<GrandEntranceProps> = ({
         {/* LAYER 5: Red-oxide & ivory courtyard floor border + foreground alpana */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 oxide-floor-border border-t border-[#B88945]/50 bg-[#3B0E17]" />
 
+        {stage === 'opening' && !prefersReducedMotion && (
+          <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden" aria-hidden="true">
+            {BUTTERFLY_SPECS.map((butterfly, index) => (
+              <span
+                key={index}
+                className="entrance-butterfly"
+                style={{
+                  top: butterfly.y,
+                  '--butterfly-x': butterfly.x,
+                  '--butterfly-y': butterfly.y,
+                  '--butterfly-delay': butterfly.delay,
+                  '--butterfly-color': butterfly.color,
+                  '--butterfly-scale': butterfly.scale,
+                } as React.CSSProperties}
+              >
+                <svg viewBox="0 0 40 32" className="entrance-butterfly-svg" fill="none" aria-hidden="true">
+                  <g className="butterfly-wing-left" fill="currentColor">
+                    <path d="M19 15C13 2 3 1 2 5c-2 8 6 13 16 13Z" />
+                    <path d="M18 18C9 14 3 17 5 23c2 6 9 5 14-2Z" opacity=".82" />
+                  </g>
+                  <g className="butterfly-wing-right" fill="currentColor">
+                    <path d="M21 15C27 2 37 1 38 5c2 8-6 13-16 13Z" />
+                    <path d="M22 18c9-4 15-1 13 5-2 6-9 5-14-2Z" opacity=".82" />
+                  </g>
+                  <path d="M20 10v14M18 8l-3-4M22 8l3-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </svg>
+              </span>
+            ))}
+          </div>
+        )}
+
         {/* LAYER 6: Central Symmetrical Carved Double Doors */}
         <div
-          className={`door-stage relative z-20 flex h-[78vh] w-[90vw] max-w-[560px] sm:h-[82vh] sm:max-w-[600px] ${stage !== 'closed' && !prefersReducedMotion ? 'is-opening' : ''
+          className={`door-stage relative z-20 flex w-[90vw] max-w-[560px] flex-none sm:h-[82vh] sm:max-w-[600px] ${stage !== 'closed' && !prefersReducedMotion ? 'is-opening' : ''
             }`}
           style={{
             boxShadow: '0 0 0 10px #3E0F19, 0 0 0 12px rgba(184,137,69,0.7), 0 32px 90px rgba(15,2,5,0.85)',

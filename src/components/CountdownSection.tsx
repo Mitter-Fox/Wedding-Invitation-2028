@@ -23,10 +23,10 @@ const AnimatedDigit: React.FC<{ value: string }> = ({ value }) => {
   }, [value, curr]);
 
   const digitClass =
-    'col-start-1 row-start-1 font-display text-4xl font-semibold tabular-nums leading-none text-[#FFF9EF] sm:text-5xl';
+    'col-start-1 row-start-1 font-display text-5xl font-semibold tabular-nums leading-none text-[#FFF9EF] sm:text-6xl';
 
   return (
-    <span className="digit-roll-stage relative inline-grid place-items-center overflow-hidden py-1">
+    <span className="digit-roll-stage relative inline-grid place-items-center overflow-hidden py-1" data-reflection={value}>
       <span className={`invisible ${digitClass}`} aria-hidden="true">
         {curr}
       </span>
@@ -108,12 +108,12 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-3 right-3 z-0 hidden items-center justify-between lg:flex xl:left-6 xl:right-6"
+        className="pointer-events-none absolute inset-y-0 left-[3%] right-[3%] z-0 hidden items-center justify-between lg:flex xl:left-[3%] xl:right-[3%]"
       >
-        <KhorkhoriWindow className="h-44 w-22 opacity-85" />
-        <KhorkhoriWindow className="h-44 w-22 opacity-85" />
+        <KhorkhoriWindow className="h-52 w-26 opacity-85" />
+        <KhorkhoriWindow className="h-52 w-26 opacity-85" />
       </div>
-      <div className="mx-auto max-w-4xl">
+      <div className="relative z-10 mx-auto max-w-4xl">
         <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#D8C29A]">
           {isBn
             ? 'শুভ লগ্নের প্রতীক্ষায় · ভারতীয় সময় (+০৫:৩০)'
@@ -161,7 +161,16 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col items-center justify-center border border-[#B88945]/45 bg-[#3E0F19]/65 px-4 py-6"
+                onMouseMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
+                  event.currentTarget.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+                }}
+                onMouseLeave={(event) => {
+                  event.currentTarget.style.removeProperty('--mouse-x');
+                  event.currentTarget.style.removeProperty('--mouse-y');
+                }}
+                className="countdown-tile group relative flex flex-col items-center justify-center border border-[#D8C29A]/45 px-4 py-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D8C29A]/90 hover:shadow-[0_14px_32px_-12px_rgba(216,194,154,0.65)]"
               >
                 <AnimatedDigit value={item.value} />
                 {isBn ? (
@@ -222,7 +231,7 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#D8C29A] bg-[#F2E8D8] px-6 py-3 text-sm font-bold tracking-wide text-[#641D2B] transition-colors hover:bg-[#FFF9EF]"
           >
             <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{isBn ? 'ক্যালেন্ডারে যুক্ত করুন' : 'Add Wedding to Calendar'}</span>
+            <span>{isBn ? 'দিনটি স্মরণে রাখুন' : 'Save the Date'}</span>
           </button>
         </div>
       </div>
