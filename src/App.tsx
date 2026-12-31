@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Calendar,
+  BusFront,
   Check,
   Copy,
+  FileDown,
   MapPin,
   Music,
   Navigation,
+  ParkingCircle,
   RotateCcw,
+  TramFront,
+  TrainFront,
   VolumeX,
 } from 'lucide-react';
 import { WEDDING_DATA, getFunctionsForGroup } from './data/wedding';
@@ -33,6 +38,13 @@ import {
 import { CreditsModal, RsvpSection } from './components/RsvpAndCredits';
 
 const STORAGE_KEY = 'sr_royal_bengali_wedding_visited_v1';
+
+function formatFestivityDate(dateDisplay: string): string {
+  const match = dateDisplay.match(/^(\d+)(?:st|nd|rd|th)\s+(\w+),\s+(\d{4})$/);
+  if (!match) return dateDisplay;
+  const month = match[2].slice(0, 3);
+  return `${match[1]} ${month}, ${match[3]}`;
+}
 
 function readVisitedSafely(): boolean {
   try {
@@ -163,14 +175,57 @@ export default function App() {
   const [groomPhotoBroken, setGroomPhotoBroken] = useState<boolean>(false);
   const [brideHovered, setBrideHovered] = useState<boolean>(false);
   const [groomHovered, setGroomHovered] = useState<boolean>(false);
+  const [calendarTileOpen, setCalendarTileOpen] = useState<string | null>(null);
+  const [brideRevealVisible, setBrideRevealVisible] = useState<boolean>(false);
+  const [groomRevealVisible, setGroomRevealVisible] = useState<boolean>(false);
+  const brideRevealRef = useRef<HTMLDivElement | null>(null);
+  const groomRevealRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      setBrideRevealVisible(true);
+      setGroomRevealVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (entry.target === brideRevealRef.current) setBrideRevealVisible(true);
+        if (entry.target === groomRevealRef.current) setGroomRevealVisible(true);
+      }),
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    if (brideRevealRef.current) observer.observe(brideRevealRef.current);
+    if (groomRevealRef.current) observer.observe(groomRevealRef.current);
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
 
   // Sticky liquid-glass header state
   const [navOnLight, setNavOnLight] = useState<boolean>(false);
   const [activeNav, setActiveNav] = useState<string>('invitation');
   const [lang, setLang] = useState<SiteLang>('en');
   const [langTooltipDismissed, setLangTooltipDismissed] = useState<boolean>(false);
+  const [cursorSparkles, setCursorSparkles] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const cursorSparkleId = useRef(0);
   const navLockRef = useRef<number>(0);
   const isBn = lang === 'bn';
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const onPointerMove = (event: PointerEvent) => {
+      const x = event.clientX;
+      const y = event.clientY;
+      const id = cursorSparkleId.current++;
+      setCursorSparkles((current) => [...current.slice(-8), { id, x, y }]);
+      window.setTimeout(() => {
+        setCursorSparkles((current) => current.filter((sparkle) => sparkle.id !== id));
+      }, 500);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onPointerMove);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -494,7 +549,7 @@ export default function App() {
                   : `${import.meta.env.BASE_URL}assets/aistudio/Monogram_2b1a4f3c.png`
               }
               alt="Sreejonee & Rohit Monogram"
-              className="h-11 w-11 object-contain"
+              className="header-monogram h-11 w-11 object-contain"
               referrerPolicy="no-referrer"
             />
           </a>
@@ -637,10 +692,10 @@ export default function App() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-3 right-3 z-0 hidden items-center justify-between lg:flex xl:left-6 xl:right-6"
+            className="pointer-events-none absolute inset-y-0 left-[3%] right-[3%] z-0 hidden items-center justify-between lg:flex xl:left-[3%] xl:right-[3%]"
           >
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
           </div>
           {/* Draped marigold & rajnigandha toran crowning the arrival */}
           <div className="pointer-events-none w-full">
@@ -660,7 +715,13 @@ export default function App() {
             <ThakurDalanArch className="mx-auto block h-14 w-full max-w-3xl sm:h-20" strokeColor="#D8C29A" />
 
             {/* Textured Warm Ivory Stationery Card */}
-            <article data-nav-surface="light" className="on-ivory stationery-surface paper-texture stationery-frame relative mx-auto max-w-3xl px-6 py-10 text-center text-[#641D2B] sm:px-14 sm:py-16">
+            <article data-nav-surface="light" className="print-invitation on-ivory stationery-surface paper-texture stationery-frame relative mx-auto max-w-3xl px-6 py-10 text-center text-[#641D2B] sm:px-14 sm:py-16">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/aistudio/Bold%20Burgundy%20Horned%20Symbol.png`}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute right-11 top-5 h-10 w-10 object-contain mix-blend-multiply sm:right-14 sm:top-6 sm:h-12 sm:w-12"
+              />
               <CornerFiligree className="pointer-events-none absolute left-3.5 top-3.5 h-10 w-10 sm:h-12 sm:w-12" />
               <CornerFiligree className="pointer-events-none absolute right-3.5 top-3.5 h-10 w-10 rotate-90 sm:h-12 sm:w-12" />
               <CornerFiligree className="pointer-events-none absolute bottom-3.5 right-3.5 h-10 w-10 rotate-180 sm:h-12 sm:w-12" />
@@ -791,6 +852,13 @@ export default function App() {
                     className="monogram-final-img relative z-10 h-full w-full p-2 object-contain"
                     referrerPolicy="no-referrer"
                   />
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/Monogram_dark.png`}
+                    alt=""
+                    aria-hidden="true"
+                    className="monogram-dark-transition pointer-events-none absolute inset-0 z-20 h-full w-full p-2 object-contain"
+                    referrerPolicy="no-referrer"
+                  />
                 </div>
               </div>
 
@@ -898,6 +966,9 @@ export default function App() {
                 <p className="pt-1 text-base font-bold text-[#641D2B]">
                   {isBn ? BENGALI_COPY.invitation.lagnaDisplay : WEDDING_DATA.ceremony.lagnaDisplay}
                 </p>
+                <p className="pt-1 text-sm font-semibold uppercase tracking-[0.18em] text-[#A52B32]">
+                  At
+                </p>
                 <p className="mx-auto max-w-md pt-2 text-base leading-relaxed text-[#641D2B]/90">
                   <strong className="font-bold">
                     {isBn ? BENGALI_COPY.invitation.venueName : WEDDING_DATA.ceremony.venueName}
@@ -913,17 +984,25 @@ export default function App() {
                   href={WEDDING_DATA.ceremony.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#641D2B] px-6 py-3 text-sm font-bold tracking-wide text-[#FFF9EF] transition-colors hover:bg-[#4B141F]"
+                  className="print-directions-link inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#641D2B] px-6 py-3 text-sm font-bold tracking-wide text-[#FFF9EF] transition-colors hover:bg-[#4B141F]"
                 >
                   <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{isBn ? BENGALI_COPY.invitation.directions : 'Get Directions'}</span>
                 </a>
                 <a
                   href="#festivities"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#641D2B] bg-[#FFF9EF] px-6 py-3 text-sm font-bold tracking-wide text-[#641D2B] transition-colors hover:bg-[#641D2B]/8"
+                  className="print-hide inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#641D2B] bg-[#FFF9EF] px-6 py-3 text-sm font-bold tracking-wide text-[#641D2B] transition-colors hover:bg-[#641D2B]/8"
                 >
                   <span>{isBn ? BENGALI_COPY.festivities.heading : 'View All Ceremonies'}</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="print-hide inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#641D2B] bg-[#F2E8D8] px-6 py-3 text-sm font-bold tracking-wide text-[#641D2B] transition-colors hover:bg-[#641D2B]/8"
+                >
+                  <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </button>
               </div>
             </article>
           </div>
@@ -958,7 +1037,7 @@ export default function App() {
 
             {/* Editorial spread 1: The Bride (Bride first per Section B1) */}
             <div className="mt-12 grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-              <div className="couple-photo-flip md:col-span-5">
+              <div ref={brideRevealRef} className={`couple-photo-flip ${brideRevealVisible ? 'is-couple-visible' : ''} md:col-span-5`}>
                 <div
                   className="relative mx-auto max-w-sm border border-[#B88945] bg-[#FFF9EF] p-3"
                   onMouseEnter={() => setBrideHovered(true)}
@@ -998,7 +1077,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="couple-bio-from-left text-center md:col-span-7 md:text-left">
+              <div className={`couple-bio-from-left ${brideRevealVisible ? 'is-couple-visible' : ''} text-center md:col-span-7 md:text-left`}>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A52B32]">
                   {isBn ? (
                     <span className="font-bn-body" lang="bn">{BENGALI_COPY.couple.brideRole}</span>
@@ -1031,7 +1110,7 @@ export default function App() {
 
             {/* Editorial spread 2: The Groom */}
             <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-              <div className="couple-bio-from-right text-center md:order-1 md:col-span-7 md:text-right">
+              <div className={`couple-bio-from-right ${groomRevealVisible ? 'is-couple-visible' : ''} text-center md:order-1 md:col-span-7 md:text-right`}>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A52B32]">
                   {isBn ? (
                     <span className="font-bn-body" lang="bn">{BENGALI_COPY.couple.groomRole}</span>
@@ -1059,7 +1138,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="couple-photo-flip md:order-2 md:col-span-5">
+              <div ref={groomRevealRef} className={`couple-photo-flip ${groomRevealVisible ? 'is-couple-visible' : ''} md:order-2 md:col-span-5`}>
                 <div
                   className="relative mx-auto max-w-sm border border-[#B88945] bg-[#FFF9EF] p-3"
                   onMouseEnter={() => setGroomHovered(true)}
@@ -1113,12 +1192,12 @@ export default function App() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-3 right-3 z-0 hidden items-center justify-between lg:flex xl:left-6 xl:right-6"
+            className="pointer-events-none absolute inset-y-0 left-[3%] right-[3%] z-0 hidden items-center justify-between lg:flex xl:left-[3%] xl:right-[3%]"
           >
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
           </div>
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-5xl xl:max-w-none">
             <div className="text-center">
               <h2
                 id="festivities-heading"
@@ -1135,14 +1214,19 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
               {visibleFunctions.map((fn, index) => {
                 const suppliedEnd = getSuppliedEndIso(fn);
                 const isWedding = fn.id === 'wedding-ceremony';
                 return (
                   <article
                     key={fn.id}
-                    className={`relative flex flex-col justify-between p-6 sm:p-8 ${isWedding
+                    onClick={() => {
+                      if (window.innerWidth < 768) {
+                        setCalendarTileOpen((current) => (current === fn.id ? null : fn.id));
+                      }
+                    }}
+                    className={`group relative flex flex-col justify-between p-6 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_18px_40px_-18px_rgba(216,194,154,0.8)] ${calendarTileOpen === fn.id ? 'ring-1 ring-[#D8C29A]/70' : ''} ${isWedding
                       ? 'bg-[#4B141F]/90'
                       : 'bg-[#3E0F19]/75'
                       }`}
@@ -1150,17 +1234,20 @@ export default function App() {
                     <div>
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8C29A]">
+                          <p className="hidden text-xs font-bold uppercase tracking-[0.2em] text-[#D8C29A]">
                             0{index + 1} · {isBn ? (BENGALI_COPY.festivities.weekdays[fn.weekday] ?? fn.weekday) : fn.weekday}
                           </p>
-                          <h3 className="font-display mt-1.5 text-2xl font-semibold leading-tight text-[#FFF9EF] sm:text-3xl">
+                          <h3 className="festivity-title-shimmer font-display mt-1.5 text-2xl font-semibold leading-tight text-[#FFF9EF] sm:text-3xl">
                             {isBn ? fn.nameBn : fn.nameEn}
                           </h3>
                           {!isBn && (
-                            <p className="font-bn-display mt-1 text-xl text-[#D8C29A]" lang="bn">
+                            <p className="festivity-title-shimmer font-bn-display mt-1 text-xl text-[#D8C29A]" lang="bn">
                               {fn.nameBn}
                             </p>
                           )}
+                          <p className="mt-2 text-xs font-normal uppercase tracking-[0.16em] text-[#D8C29A]">
+                            {isBn ? (BENGALI_COPY.festivities.weekdays[fn.weekday] ?? fn.weekday) : fn.weekday} · {formatFestivityDate(fn.dateDisplay)} · {fn.startTimeDisplay}
+                          </p>
                         </div>
                         <div className="shrink-0">
                           <FunctionMotifIcon
@@ -1170,7 +1257,7 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="mt-5 space-y-2 border-t border-[#B88945]/35 pt-4 text-sm text-[#F2E8D8]/92">
+                      <div className={`mt-5 ${fn.id === 'haldi' ? 'haldi-details space-y-2 border-t border-[#B88945]/35 pt-4 text-sm text-[#F2E8D8]/92' : 'hidden'}`}>
                         <p>
                           <span className="font-bold text-[#D8C29A]">{isBn ? 'তারিখ:' : 'Date:'}</span>{' '}
                           {isBn ? (BENGALI_COPY.festivities.dates[fn.dateDisplay] ?? fn.dateDisplay) : fn.dateDisplay}
@@ -1189,11 +1276,10 @@ export default function App() {
                         {fn.dressCode && (
                           <p className="flex items-start gap-2.5 pt-2 text-[#FFF9EF]">
                             {fn.accentSwatch && (
-                              <span
-                                className="mt-1 inline-block h-3.5 w-3.5 shrink-0 border border-[#FFF9EF]/50"
-                                style={{ backgroundColor: fn.accentSwatch }}
-                                aria-hidden="true"
-                              />
+                              <svg className="mt-0.5 h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M9 3h6l1 4 3 3-2 2-2-2-1 11H10L9 10l-2 2-2-2 3-3 1-4Z" fill={fn.accentSwatch} stroke="#FFF9EF" strokeWidth="1.2" strokeLinejoin="round" />
+                                <path d="M8 7h8" stroke="#FFF9EF" strokeWidth="1" />
+                              </svg>
                             )}
                             <span>
                               <span className="font-bold text-[#D8C29A]">
@@ -1206,20 +1292,11 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap gap-3">
-                      <a
-                        href={fn.mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 border border-[#D8C29A]/70 bg-transparent px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#FFF9EF] transition-colors hover:bg-[#641D2B] whitespace-nowrap"
-                      >
-                        <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{isBn ? BENGALI_COPY.festivities.directions : 'Directions'}</span>
-                      </a>
-
+                    <div className={`mt-6 flex flex-wrap gap-3 transition-all duration-300 lg:opacity-0 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:pointer-events-none lg:group-hover:pointer-events-auto ${calendarTileOpen === fn.id ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'} lg:translate-y-2`}>
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={(event) => {
+                          event.stopPropagation();
                           setCalendarTarget({
                             id: fn.id,
                             title: `${fn.nameEn} (${fn.nameBn})`,
@@ -1231,8 +1308,8 @@ export default function App() {
                             suppliedEndIso: suppliedEnd,
                             suppliedEndDisplay: fn.endTimeDisplay,
                             filename: `Sreejonee-Rohit-${fn.id}.ics`,
-                          })
-                        }
+                          });
+                        }}
                         className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 bg-[#F2E8D8] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#641D2B] transition-colors hover:bg-[#FFF9EF] whitespace-nowrap"
                       >
                         <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1262,12 +1339,12 @@ export default function App() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-3 right-3 z-0 hidden items-center justify-between lg:flex xl:left-6 xl:right-6"
+            className="pointer-events-none absolute inset-y-0 left-[3%] right-[3%] z-0 hidden items-center justify-between lg:flex xl:left-[3%] xl:right-[3%]"
           >
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
-            <KhorkhoriWindow className="h-44 w-22 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
+            <KhorkhoriWindow className="h-52 w-26 opacity-85" />
           </div>
-          <div className="mx-auto max-w-5xl">
+          <div className="relative z-10 mx-auto max-w-5xl">
             <div className="text-center">
               <h2
                 id="venue-heading"
@@ -1306,23 +1383,38 @@ export default function App() {
                     )}
                   </address>
 
-                  {/* Architectural decorative illustration */}
-                  <div
-                    aria-hidden="true"
-                    className="mt-6 flex items-center justify-center gap-4"
-                  >
-                    <KhorkhoriWindow className="h-24 w-11 opacity-80" />
-                    <AlpanaMandala className="h-22 w-22 opacity-75" color="#D8C29A" />
-                    <KhorkhoriWindow className="h-24 w-11 opacity-80" />
+                  {/* Transport and parking information */}
+                  <div className="mt-5 grid w-full max-w-md gap-1 text-left text-sm text-[#F2E8D8]/95 sm:text-base">
+                    {[
+                      { Icon: TramFront, label: 'Nearest Metro', value: 'Sakher Bazar Metro (~600 m)' },
+                      { Icon: BusFront, label: 'Nearest Bus Stand', value: 'Porashotala Bus Stand (~200 m)' },
+                      { Icon: TrainFront, label: 'Nearest Railway Station', value: 'Majerhat Railway Station (~6Km)' },
+                      {
+                        Icon: ParkingCircle,
+                        label: 'Parking',
+                        value: 'Ample, convenient parking is available on-site for all guests.',
+                      },
+                    ].map(({ Icon, label, value }, index) => (
+                      <div
+                        key={label}
+                        className={`flex items-start gap-2.5 py-1.5 ${index === 0 || index === 3 ? 'border-t border-[#B88945]/35' : ''}`}
+                      >
+                        <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#D8C29A]" strokeWidth={1.7} aria-hidden="true" />
+                        <p className="leading-snug">
+                          <span className="font-semibold text-[#FFF9EF]">{label}:</span>{' '}
+                          {value}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
                 {/* Right: Venue Street View */}
-                <div className="overflow-hidden border border-[#B88945]/60 bg-[#2B0910]/70 p-1.5 md:col-span-6">
+                <div className="h-[320px] overflow-hidden border border-[#B88945]/60 bg-[#2B0910]/70 p-1.5 md:col-span-6 sm:h-[340px]">
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!4v1798663095119!6m8!1m7!1sp86SBzM5ZOPNMaP3vJ1Dxw!2m2!1d22.46946578591042!2d88.30957827406654!3f263.65802!4f6.230930000000001!5f1.1924812503605782"
                     title="PARKSTONE wedding venue Street View in Behala Thakurpukur, Kolkata"
-                    className="h-full min-h-[280px] w-full border-0 sm:min-h-[340px]"
+                    className="block h-full w-full border-0"
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -1448,7 +1540,31 @@ export default function App() {
       </footer>
 
       {/* Modals & Floating Petal Confetti */}
+      {!prefersReducedMotion && (
+        <div className="pointer-events-none fixed inset-0 z-[9998]" aria-hidden="true">
+          {cursorSparkles.map((sparkle, index) => (
+            <span
+              key={sparkle.id}
+              className="cursor-sparkle"
+              style={{ left: sparkle.x + ((index % 3) - 1) * 8, top: sparkle.y + ((index % 2) ? 7 : -7) }}
+            />
+          ))}
+        </div>
+      )}
       {!showEntrance && <PetalConfettiButton onLightSurface={navOnLight} />}
+      {!showEntrance && !prefersReducedMotion && (
+        <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
+          {Array.from({ length: 30 }, (_, index) => ['#B88945', '#D8C29A', '#A52B32', '#D99B26'][index % 4]).map((color, index) => (
+            <span key={index} className={`ambient-butterfly ambient-butterfly-path-${(index % 4) + 1}`} style={{ color, left: `${(index * 23) % 108 - 4}%`, top: `${(index * 37) % 108 - 4}%`, animationDelay: `${(index * 0.27) % 5}s` }}>
+              <svg viewBox="0 0 40 32" fill="none" aria-hidden="true">
+                <g className="butterfly-wing-left" fill="currentColor"><path d="M19 15C13 2 3 1 2 5c-2 8 6 13 16 13Z" /><path d="M18 18C9 14 3 17 5 23c2 6 9 5 14-2Z" opacity=".82" /></g>
+                <g className="butterfly-wing-right" fill="currentColor"><path d="M21 15C27 2 37 1 38 5c2 8-6 13-16 13Z" /><path d="M22 18c9-4 15-1 13 5-2 6-9 5-14-2Z" opacity=".82" /></g>
+                <path d="M20 10v14M18 8l-3-4M22 8l3-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      )}
       <CalendarSheet target={calendarTarget} onClose={() => setCalendarTarget(null)} />
       <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
     </div>
